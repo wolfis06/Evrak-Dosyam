@@ -2,6 +2,7 @@ import {Eye, EyeOff, KeyRound, Lock, UserCheck} from 'lucide-react';
 import {useEffect, useState} from 'react';
 import type {FormEvent} from 'react';
 import {api, setAuthToken} from '../api/client.ts';
+import literaryDeskImg from '../assets/images/literary_desk_study_1796652656142.jpg';
 import type {Poem, UserInfo} from '../types.ts';
 import {PoetryBackdrop} from './PoetryBackdrop.tsx';
 
@@ -117,7 +118,7 @@ export function LoginView({
           <section className="relative flex flex-col justify-between overflow-hidden bg-[#1C1917] text-white lg:col-span-6">
             {!imageFailed ? (
               <img
-                src="/src/assets/images/literary_desk_study_1796652656142.jpg"
+                src={literaryDeskImg}
                 alt="Türk Dili ve Edebiyatı çalışma masasında açık şiir antolojisi ve dolma kalem"
                 referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}

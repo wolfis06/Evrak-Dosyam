@@ -10,6 +10,7 @@ import {
 import {useState} from 'react';
 import type {FormEvent} from 'react';
 import {api} from '../api/client.ts';
+import archivalFoldersImg from '../assets/images/archival_art_folders_1796652656105.jpg';
 import type {LinksConfig} from '../types.ts';
 
 interface SharesArchiveViewProps {
@@ -208,7 +209,7 @@ export function SharesArchiveView({links, onLinksUpdated}: SharesArchiveViewProp
             <div className="relative h-32 w-full overflow-hidden rounded-lg border border-[#E7E2D8] bg-[#F3EFE6]">
               {!archiveImgFailed ? (
                 <img
-                  src="/src/assets/images/archival_art_folders_1796652656105.jpg"
+                  src={archivalFoldersImg}
                   alt="Görsel arşiv klasörleri"
                   referrerPolicy="no-referrer"
                   onError={() => setArchiveImgFailed(true)}

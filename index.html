@@ -25,5 +25,23 @@
   <body class="bg-[#FBF9F5] text-[#1C1917] antialiased selection:bg-[#1E3A5F]/15 selection:text-[#1E3A5F]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var rawEntry = document.querySelector('script[src="/src/main.tsx"]');
+        if (!rawEntry || !window.location.hostname.endsWith('github.io')) return;
+        window.setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount === 0) {
+            fetch('./docs/index.html', {method: 'HEAD'})
+              .then(function (res) {
+                if (res.ok) {
+                  window.location.replace('./docs/');
+                }
+              })
+              .catch(function () {});
+          }
+        }, 600);
+      })();
+    </script>
   </body>
 </html>
